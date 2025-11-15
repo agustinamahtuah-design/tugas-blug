@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengenalan Linux - Sistem Operasi Open Source</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+
+        nav {
+            background: #2d3748;
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #667eea;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        section {
+            margin-bottom: 3rem;
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            color: #667eea;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 0.5rem;
+        }
+
+        h3 {
+            color: #764ba2;
+            margin-top: 1.5rem;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .timeline {
+            border-left: 3px solid #667eea;
+            padding-left: 2rem;
+            margin-left: 1rem;
+        }
+
+        .timeline-item {
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2.5rem;
+            top: 0;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: #667eea;
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px #667eea;
+        }
+
+        .timeline-year {
+            font-weight: bold;
+            color: #667eea;
+            font-size: 1.2rem;
+        }
+
+        .distro-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .distro-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 1.5rem;
+            border-radius: 8px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .distro-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .distro-card h3 {
+            margin-top: 0;
+            color: #2d3748;
+        }
+
+        .advantage-list, .feature-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .advantage-item, .feature-item {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .advantage-item h3, .feature-item h3 {
+            color: #667eea;
+            margin-top: 0;
+            font-size: 1.2rem;
+        }
+
+        .command-box {
+            background: #2d3748;
+            color: #a0aec0;
+            padding: 1rem;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            margin: 1rem 0;
+            overflow-x: auto;
+        }
+
+        .command-box code {
+            color: #68d391;
+        }
+
+        footer {
+            background: #2d3748;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 0.5rem;
+                text-align: center;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🐧 Selamat Datang di Dunia Linux</h1>
+        <p>Sistem Operasi Open Source yang Powerful dan Fleksibel</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#sejarah">Sejarah</a></li>
+            <li><a href="#distribusi">Distribusi</a></li>
+            <li><a href="#kelebihan">Kelebihan</a></li>
+            <li><a href="#fitur">Fitur Utama</a></li>
+            <li><a href="#memulai">Memulai</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <section id="intro">
+            <h2>Apa itu Linux?</h2>
+            <p>Linux adalah sistem operasi open source berbasis Unix yang dikembangkan oleh Linus Torvalds pada tahun 1991. Linux terkenal dengan stabilitas, keamanan, dan fleksibilitasnya. Sistem operasi ini digunakan di berbagai perangkat, mulai dari smartphone (Android), server, superkomputer, hingga komputer desktop.</p>
+            
+            <div class="highlight">
+                <h3 style="margin-top: 0;">Fakta Menarik</h3>
+                <p>💻 Lebih dari 96% dari 1 juta server teratas di dunia menggunakan Linux</p>
+                <p>🚀 100% superkomputer tercepat di dunia menggunakan Linux</p>
+                <p>📱 Android yang digunakan miliaran orang berbasis kernel Linux</p>
+            </div>
+        </section>
+
+        <section id="sejarah">
+            <h2>Sejarah Linux</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-year">1991</div>
+                    <p><strong>Linus Torvalds</strong>, seorang mahasiswa Universitas Helsinki, Finlandia, mulai mengembangkan kernel Linux sebagai hobi. Versi pertama (0.01) dirilis pada September 1991.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">1992</div>
+                    <p>Linux mengadopsi <strong>lisensi GPL (GNU General Public License)</strong>, membuatnya benar-benar open source dan gratis untuk dimodifikasi.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">1993-1994</div>
+                    <p>Distribusi Linux pertama seperti <strong>Slackware</strong> dan <strong>Debian</strong> mulai bermunculan, membuat Linux lebih mudah diakses.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">1996</div>
+                    <p>Penguin <strong>Tux</strong> dipilih sebagai maskot resmi Linux.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2000-an</div>
+                    <p>Linux mulai mendominasi <strong>pasar server</strong> dan superkomputer. Ubuntu diluncurkan pada 2004, membawa Linux ke desktop mainstream.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2010-an</div>
+                    <p>Linux menjadi basis Android dan mendominasi perangkat mobile. Cloud computing berbasis Linux tumbuh pesat.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">Sekarang</div>
+                    <p>Linux digunakan di mana-mana: server web, cloud, IoT, embedded systems, dan terus berkembang dengan kontribusi ribuan developer di seluruh dunia.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="distribusi">
+            <h2>Distribusi Linux Populer</h2>
+            <p>Distribusi (distro) adalah versi lengkap Linux yang sudah dikemas dengan berbagai software dan tools. Setiap distro memiliki karakteristik dan target pengguna yang berbeda.</p>
+            
+            <div class="distro-grid">
+                <div class="distro-card">
+                    <h3>🎯 Ubuntu</h3>
+                    <p><strong>Untuk:</strong> Pemula dan pengguna desktop</p>
+                    <p>Distro paling populer dengan interface user-friendly, dukungan komunitas besar, dan dokumentasi lengkap. Cocok untuk migrasi dari Windows/Mac.</p>
+                </div>
+                
+                <div class="distro-card">
+                    <h3>🎩 Fedora</h3>
+                    <p><strong>Untuk:</strong> Developer dan enthusiast</p>
+                    <p>Selalu menggunakan software terbaru, sponsor oleh Red Hat. Ideal untuk developer yang ingin teknologi cutting-edge.</p>
+                </div>
+                
+                <div class="distro-card">
+                    <h3>🏢 Debian</h3>
+                    <p><strong>Untuk:</strong> Server dan stabilitas</p>
+                    <p>Sangat stabil dan reliable, basis dari banyak distro lain termasuk Ubuntu. Cocok untuk server production.</p>
+                </div>
+                
+                <div class="distro-card">
+                    <h3>🐉 Arch Linux</h3>
+                    <p><strong>Untuk:</strong> Advanced user</p>
+                    <p>Rolling release, sangat customizable. Pengguna menginstall dan mengkonfigurasi semuanya dari nol. Motto: "Keep it simple, stupid" (KISS).</p>
+                </div>
+                
+                <div class="distro-card">
+                    <h3>🦎 openSUSE</h3>
+                    <p><strong>Untuk:</strong> Professional dan enterprise</p>
+                    <p>Tools administrasi powerful (YaST), stabil, dan cocok untuk lingkungan bisnis.</p>
+                </div>
+                
+                <div class="distro-card">
+                    <h3>🌿 Linux Mint</h3>
+                    <p><strong>Untuk:</strong> Migrasi dari Windows</p>
+                    <p>Based on Ubuntu, interface mirip Windows, sangat mudah digunakan untuk pemula.</p>
+                </div>
+                
+                <div class="distro-card">
+                    <h3>🔒 Kali Linux</h3>
+                    <p><strong>Untuk:</strong> Security & penetration testing</p>
+                    <p>Dilengkapi ratusan tools untuk ethical hacking, forensik digital, dan security auditing.</p>
+                </div>
+                
+                <div class="distro-card">
+                    <h3>🎨 Elementary OS</h3>
+                    <p><strong>Untuk:</strong> Desain & estetika</p>
+                    <p>Interface cantik mirip macOS, fokus pada user experience dan desain yang elegan.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="kelebihan">
+            <h2>Kelebihan Linux</h2>
+            <div class="advantage-list">
+                <div class="advantage-item">
+                    <h3>💰 Gratis & Open Source</h3>
+                    <p>Dapat diunduh, digunakan, dan dimodifikasi secara gratis. Source code terbuka untuk dipelajari dan dikembangkan.</p>
+                </div>
+                
+                <div class="advantage-item">
+                    <h3>🔒 Keamanan Tinggi</h3>
+                    <p>Arsitektur sistem yang aman, permission management yang ketat, dan jarang terkena virus/malware.</p>
+                </div>
+                
+                <div class="advantage-item">
+                    <h3>⚡ Performa Optimal</h3>
+                    <p>Ringan dan cepat, dapat berjalan di hardware lama, resource management yang efisien.</p>
+                </div>
+                
+                <div class="advantage-item">
+                    <h3>🎨 Customizable</h3>
+                    <p>Hampir semua aspek dapat disesuaikan: tampilan, behavior, kernel, hingga source code.</p>
+                </div>
+                
+                <div class="advantage-item">
+                    <h3>💪 Stabilitas</h3>
+                    <p>Server Linux dapat berjalan bertahun-tahun tanpa restart, crash sangat jarang terjadi.</p>
+                </div>
+                
+                <div class="advantage-item">
+                    <h3>👥 Komunitas Besar</h3>
+                    <p>Dukungan komunitas global yang aktif, dokumentasi lengkap, dan forum diskusi di mana-mana.</p>
+                </div>
+                
+                <div class="advantage-item">
+                    <h3>🔄 Update Rutin</h3>
+                    <p>Patch keamanan dan update software yang cepat dan transparan.</p>
+                </div>
+                
+                <div class="advantage-item">
+                    <h3>🌐 Multi-Platform</h3>
+                    <p>Dapat berjalan di berbagai arsitektur: x86, ARM, RISC-V, dan lainnya.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="fitur">
+            <h2>Fitur Utama Linux</h2>
+            <div class="feature-list">
+                <div class="feature-item">
+                    <h3>🖥️ Multi-User</h3>
+                    <p>Banyak user dapat login dan bekerja secara bersamaan dengan isolasi yang baik.</p>
+                </div>
+                
+                <div class="feature-item">
+                    <h3>⚙️ Multi-Tasking</h3>
+                    <p>Menjalankan banyak program sekaligus dengan manajemen resource yang efisien.</p>
+                </div>
+                
+                <div class="feature-item">
+                    <h3>📂 File System Hierarchical</h3>
+                    <p>Struktur direktori yang terorganisir dengan baik (/home, /etc, /var, dll).</p>
+                </div>
+                
+                <div class="feature-item">
+                    <h3>💻 Shell & Terminal</h3>
+                    <p>Command line interface yang powerful untuk automasi dan kontrol penuh sistem.</p>
+                </div>
+                
+                <div class="feature-item">
+                    <h3>📦 Package Manager</h3>
+                    <p>Install, update, dan remove software dengan mudah (apt, yum, pacman, dll).</p>
+                </div>
+                
+                <div class="feature-item">
+                    <h3>🌐 Networking</h3>
+                    <p>Tools networking yang lengkap dan powerful untuk server dan client.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="memulai">
+            <h2>Memulai dengan Linux</h2>
+            
+            <h3>1. Pilih Distribusi</h3>
+            <p>Untuk pemula, disarankan: <strong>Ubuntu</strong>, <strong>Linux Mint</strong>, atau <strong>Elementary OS</strong></p>
+            
+            <h3>2. Download ISO</h3>
+            <p>Unduh file ISO dari website resmi distribusi pilihan Anda.</p>
+            
+            <h3>3. Buat Bootable USB</h3>
+            <p>Gunakan tools seperti <strong>Rufus</strong> (Windows) atau <strong>Etcher</strong> (cross-platform) untuk membuat USB bootable.</p>
+            
+            <h3>4. Install atau Live Boot</h3>
+            <p>Anda bisa mencoba Linux tanpa install (Live Boot) atau install langsung ke komputer.</p>
+            
+            <h3>5. Perintah Dasar Terminal</h3>
+            <div class="command-box">
+<code>ls</code>          - List file dan folder<br>
+<code>cd</code>          - Change directory<br>
+<code>pwd</code>         - Print working directory<br>
+<code>mkdir</code>       - Buat folder baru<br>
+<code>cp</code>          - Copy file<br>
+<code>mv</code>          - Move/rename file<br>
+<code>rm</code>          - Remove file<br>
+<code>sudo</code>        - Jalankan perintah sebagai superuser<br>
+<code>apt update</code>  - Update package list (Ubuntu/Debian)<br>
+<code>apt install</code> - Install package
+            </div>
+            
+            <div class="highlight">
+                <h3 style="margin-top: 0;">Tips untuk Pemula</h3>
+                <p>✅ Jangan takut untuk mencoba dan eksperimen</p>
+                <p>✅ Manfaatkan dokumentasi dan komunitas</p>
+                <p>✅ Mulai dengan distro user-friendly</p>
+                <p>✅ Pelajari terminal secara bertahap</p>
+                <p>✅ Backup data penting sebelum install</p>
+            </div>
+        </section>
+
+        <section>
+            <h2>Kenapa Harus Belajar Linux?</h2>
+            <p><strong>🎓 Untuk Pendidikan:</strong> Belajar cara kerja sistem operasi, programming, dan sistem administrasi.</p>
+            
+            <p><strong>💼 Untuk Karir:</strong> Skill Linux sangat dicari di industri IT, terutama untuk posisi DevOps, System Administrator, dan Cloud Engineer.</p>
+            
+            <p><strong>🔧 Untuk Development:</strong> Environment yang ideal untuk programming dengan berbagai bahasa dan framework.</p>
+            
+            <p><strong>🌟 Untuk Kebebasan:</strong> Kontrol penuh atas sistem Anda, privasi lebih terjaga, dan tidak terikat vendor tertentu.</p>
+        </section>
+    </div>
+
+    <footer>
+        <p>🐧 <strong>Linux</strong> - Because freedom matters</p>
+        <p style="margin-top: 1rem; opacity: 0.8;">Dibuat dengan ❤️ untuk komunitas open source</p>
+    </footer>
+</body>
+</html>
